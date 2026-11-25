@@ -1,0 +1,3 @@
+# PyPI-only packages, installed with --no-deps --require-hashes (deps come from the conda lock)
+py4dgeo==1.2.1 \
+    --hash=sha256:d232867462c37ed9648336db902c06368820cce180dba623817ccc43b4fd223e

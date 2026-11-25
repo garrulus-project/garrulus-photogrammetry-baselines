@@ -1,0 +1,106 @@
+# Pinned container images used by the photogrammetry benchmark. Runs reference images by id/digest only.
+# image_id = the image config digest (`docker image inspect --format '{{.Id}}' <ref>`).
+# manifest_digest = the image's digest under Docker's containerd image store (index.json of a `docker save`
+#   archive; its config = image_id).
+# archive_sha256 = sha256 of the `docker save` archive of that image (the archives are not part of this repository).
+
+# Official upstream images, kept as reference only (e.g. the pip freeze comparison in evidence/). They are built on
+# CUDA 12.9.1 and need a driver that supports CUDA >= 12.9.
+odm:
+  ref: opendronemap/odm@sha256:4588fbf8b3574752dce9903345ecfb98d71b20c7834d376a84bfce2f8315ef28
+  tag_at_pull: 3.6.2-gpu
+  version: "3.6.2"            # /code/VERSION in the image
+  release: https://github.com/OpenDroneMap/ODM/releases/tag/v3.6.2   # published 2026-08-12
+  image_created: "2026-08-12T22:29:03Z"
+colmap:
+  ref: colmap/colmap@sha256:c1de51615dff33066cd305071226b6343c1168324ef3bd622f0825e55feb5efe
+  tag_at_pull: "20260929.8466"   # Docker Hub 'latest' at pull time
+  version: "4.2.1"            # 'colmap help': "COLMAP 4.2.1 (Commit Unknown ... with CUDA)", evidence/colmap-4.2.1_help.txt
+  release: https://github.com/colmap/colmap/releases/tag/4.2.1      # published 2026-09-29
+  image_created: "2026-09-29T14:28:47Z"
+  notes: >-
+    GLOMAP's repository is archived; its global SfM is available as 'colmap global_mapper'.
+    The binary does not embed its git commit, so the image digest is the identity.
+
+# Images used for the benchmark runs, built by ./build.sh on nvidia/cuda 12.8.1:
+#   builder base  nvidia/cuda:12.8.1-devel-ubuntu24.04@sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66
+#   runtime base  nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+odm_cuda128:
+  ref: garrulus/odm:3.6.2-gpu-cuda12.8
+  image_id: sha256:82f7bc1322ce558fd8a379732c2c34ad6a471408863f5ac125466e5240cf1adc
+  manifest_digest: sha256:eb2bacfce43aa423cc79479ee5b30c347351b1de448be7a1f908c7d1971af7db
+  source: OpenDroneMap/ODM v3.6.2 @ 47f41f1f2d09f7c15dff33dd3c15ab29c8a97d45
+  base_builder: nvidia/cuda:12.8.1-devel-ubuntu24.04@sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66
+  base_runtime: nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+  deviations: [odm/upstream.diff, odm/source.patch, odm/deps.lock.json, odm/pip-constraints.txt]
+  build: ./build.sh odm
+  tests: "test.sh: Ran 33 tests, OK"
+  python_env_vs_official: "identical pip freeze except pip itself (26.3 vs 26.2.1), evidence/odm-3.6.2-*-pip-freeze.txt"
+  archive_sha256: 564b6fbd139d0aaed9680d1635dba3877ce8138556c2cb511e59b111f8c7157c
+colmap_cuda128:
+  ref: garrulus/colmap:4.2.1-cuda12.8
+  image_id: sha256:40216330c20b5ce69bed7984592bdcdccd8be3acef8e5d2a2934bf2500c379e0
+  manifest_digest: sha256:49f096df7a54276e0014b123519304e7fcc956a672ac7ae86eafb171f2e3af23
+  source: colmap/colmap 4.2.1 @ bd1fcf654d2dd8fefa1466999c190a246f83f4b9
+  base_builder: nvidia/cuda:12.8.1-devel-ubuntu24.04@sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66
+  base_runtime: nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+  cuda_architectures: "86"
+  deviations: [colmap/upstream.diff]
+  build: ./build.sh colmap
+  archive_sha256: 70b78d77a31308ec272cee5684d761ea8495af888a021056ff80d9bad81b050a
+colmap_cuda128_p1:
+  ref: garrulus/colmap:4.2.1-cuda12.8-p1
+  image_id: sha256:019ae4402bd5d085f73e33eb79d97dce9280c6a555d4fda60318f7638b066acb
+  manifest_digest: sha256:0f6885fa4d8312c741b18b339f7d143bcd5844c30909076c4e899cfb7e99d369
+  source: colmap/colmap 4.2.1 @ bd1fcf654d2dd8fefa1466999c190a246f83f4b9
+  base_builder: nvidia/cuda:12.8.1-devel-ubuntu24.04@sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66
+  base_runtime: nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+  cuda_architectures: "86"
+  deviations: [colmap/upstream.diff, colmap/p1-tri-max-extra-param.patch]
+  build: ./build.sh colmap-p1
+  use: "only for global_mapper runs that need the CLI option GlobalMapper.tri_max_extra_param (default unchanged, 1);
+    evidence/colmap-4.2.1-p1_global_mapper.txt vs evidence/colmap-4.2.1_global_mapper.txt"
+  archive_sha256: 02f57cd84c107d83eec90d29d4506419532dfe85e7653aa4f1d7d3895436ab7e
+colmap_cuda128_sm708086:
+  ref: garrulus/colmap:4.2.1-cuda12.8-sm708086
+  image_id: sha256:a91ff032fc81eb27c13946d50fae07b1f78a612e264359db33e0761d6e773762
+  manifest_digest: sha256:0437ca6bafad437d18bcdde84ac4f580adebc89d697ca4deca787dbcb94aef2a
+  rebuild_of: garrulus/colmap:4.2.1-cuda12.8
+  source: colmap/colmap 4.2.1 @ bd1fcf654d2dd8fefa1466999c190a246f83f4b9
+  base_runtime: nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867
+  cuda_architectures: "70;80;86"
+  deviations: [colmap/upstream.diff, colmap/Dockerfile-cuda12.8-multiarch]
+  build: "./build.sh colmap-multiarch: the original builder stage from the build cache (image id
+    sha256:888b188c34af..., its colmap binary = the one of colmap_cuda128, sha256 1f0b51071e86...), recompiled with
+    CMAKE_CUDA_ARCHITECTURES 70;80;86 only; the runtime stage's apt layer from cache (original runtime libraries)"
+  equivalence: "sm_86 cubins byte-identical to colmap_cuda128; 24/26 static libraries byte-identical, the 2 differing
+    are the CUDA ones (mvs_cuda, sift_gpu); ccache 416/420 hits"
+  use: "GPUs of compute capability 7.0 or 8.0; on 8.6, colmap_cuda128 runs the same GPU code"
+  archive_sha256: 04ec29bb21ac315185e12527f2095fe59332e5286dd901efcad734e8f422cc0f
+eval:
+  ref: garrulus/eval:2026.11
+  image_id: sha256:ba2f5871c0f2034ca34b4150f80d31ce4ed43d2c97b5a765c3e6ff32e39a9a88
+  manifest_digest: sha256:016d3301daa057c46c43fce3c84514b1abae3f3a828704f92aa84f71bf719203
+  base: mambaorg/micromamba@sha256:c3897a06f87c1c13f038188b3665a8c4162da62eac5109ae6a939d1e290dcefa   # 2.10.0-ubuntu24.04
+  packages: eval/conda-lock.txt (304 conda-forge packages, URL + md5) + eval/pip-requirements.txt (py4dgeo 1.2.1, sha256)
+  versions: "GDAL 3.13.3, PDAL 2.10.2, PROJ 9.9.0, pyproj 3.8.0, rasterio 1.5.2, py4dgeo 1.2.1, laspy 2.7.0, exiftool 13.61, Python 3.12.16"
+  grids: "de_bkg_gcg2016.tif sha256 598f18324dea7f8e72421d18add7ac6228259adf91eeb335cc9c27d98484f7ac (BKG, CC-BY 4.0, PROJ CDN)"
+  proj_network: "OFF (enforced by activate.d/zz-garrulus-proj-network.sh; conda's proj4-activate.sh sets ON)"
+  build: ./build.sh eval
+  archive_sha256: f592de01d6f5854c39c32d362e7d2b247c3c4d26bc19c896fcea734e9ce22e63
+colmap_py:
+  ref: garrulus/colmap-py:4.2.1
+  image_id: sha256:9e9e95a0b3e7b6c7446c44f1e5c5633e9bb54de7d628f01e0049a2a5b8595407
+  manifest_digest: sha256:bad58eebfac74398e684a310cadb2255a86ecf20023f4d6867d1bd47483dd9f8
+  base: garrulus/eval:2026.11
+  packages: "pycolmap 4.2.1 (PyPI cp312 manylinux_2_28 wheel, sha256 711cef7bd0d30326a5d75967043371c98667f24db305b8cd5cd19339d02a7073, --no-deps --require-hashes)"
+  build: ./build.sh colmap-py
+  use: "GCP-constrained bundle adjustment of COLMAP/GLOMAP models"
+release_eval:
+  ref: garrulus/release-eval:2026.11
+  image_id: sha256:1fa61f8c1d51053f011d7c6532a16edf5364e5cd956214bd2b32b600d2565bfb
+  manifest_digest: sha256:253771c72bc28e55c025b45fdc7e6d346ca8ce71d3151e0d42f59aeca2f9200f
+  base: mambaorg/micromamba@sha256:c3897a06f87c1c13f038188b3665a8c4162da62eac5109ae6a939d1e290dcefa
+  packages: release-eval/conda-lock.txt (104 conda-forge packages; Python 3.10.22, numpy 2.2.6, pyproj 3.7.1, rasterio 1.4.3, typer 0.27.2)
+  build: ./build.sh release-eval
+  use: "runtime for the benchmark release evaluator; its code is mounted read-only at a pinned commit, not baked in"

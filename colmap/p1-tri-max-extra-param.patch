@@ -1,0 +1,11 @@
+--- a/src/colmap/controllers/option_manager.cc
++++ b/src/colmap/controllers/option_manager.cc
+@@ -903,6 +903,8 @@
+       &global_mapper->mapper.retriangulation.merge_max_reproj_error);
+   AddDefaultOption("GlobalMapper.tri_min_angle",
+                    &global_mapper->mapper.retriangulation.min_angle);
++  AddDefaultOption("GlobalMapper.tri_max_extra_param",
++                   &global_mapper->mapper.retriangulation.max_extra_param);
+ 
+   // Rotation averaging options.
+   AddDefaultOption("GlobalMapper.ra_use_gravity",

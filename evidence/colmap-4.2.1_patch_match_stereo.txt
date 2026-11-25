@@ -1,0 +1,59 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+I<time>     1 option_manager.cc:1319] COLMAP 4.2.1 (Commit Unknown on Unknown with CUDA, std hash maps)
+I<time>     1 option_manager.cc:1321] Options can either be specified via command-line or by defining them in a .ini project file passed to `--project_path`.
+  -h [ --help ] 
+  --project_path arg
+  --default_random_seed arg (=0)
+  --log_target arg (=stderr_and_file)   {stderr, stdout, file, stderr_and_file}
+  --log_path arg
+  --log_level arg (=0)
+  --log_severity arg (=0)               0:INFO, 1:WARNING, 2:ERROR, 3:FATAL
+  --log_color arg (=1)
+  --workspace_path arg                  Path to the folder containing the 
+                                        undistorted images
+  --workspace_format arg (=COLMAP)      {COLMAP, PMVS}
+  --pmvs_option_name arg (=option-all)
+  --config_path arg
+  --PatchMatchStereo.max_image_size arg (=-1)
+  --PatchMatchStereo.gpu_index arg (=-1)
+  --PatchMatchStereo.depth_min arg (=-1)
+  --PatchMatchStereo.depth_max arg (=-1)
+  --PatchMatchStereo.window_radius arg (=5)
+  --PatchMatchStereo.window_step arg (=1)
+  --PatchMatchStereo.sigma_spatial arg (=-1)
+  --PatchMatchStereo.sigma_color arg (=0.2)
+  --PatchMatchStereo.num_samples arg (=15)
+  --PatchMatchStereo.ncc_sigma arg (=0.6)
+  --PatchMatchStereo.min_triangulation_angle arg (=1)
+  --PatchMatchStereo.incident_angle_sigma arg (=0.9)
+  --PatchMatchStereo.num_iterations arg (=5)
+  --PatchMatchStereo.geom_consistency arg (=1)
+  --PatchMatchStereo.geom_consistency_regularizer arg (=0.3)
+  --PatchMatchStereo.geom_consistency_max_cost arg (=3)
+  --PatchMatchStereo.filter arg (=1)
+  --PatchMatchStereo.filter_min_ncc arg (=0.1)
+  --PatchMatchStereo.filter_min_triangulation_angle arg (=3)
+  --PatchMatchStereo.filter_min_num_consistent arg (=2)
+  --PatchMatchStereo.filter_geom_consistency_max_cost arg (=1)
+  --PatchMatchStereo.cache_size arg (=32)
+  --PatchMatchStereo.allow_missing_files arg (=0)
+  --PatchMatchStereo.write_consistency_graph arg (=0)
+  --PatchMatchStereo.num_threads arg (=-1)

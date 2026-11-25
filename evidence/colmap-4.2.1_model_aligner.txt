@@ -1,0 +1,41 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+I<time>     1 option_manager.cc:1319] COLMAP 4.2.1 (Commit Unknown on Unknown with CUDA, std hash maps)
+I<time>     1 option_manager.cc:1321] Options can either be specified via command-line or by defining them in a .ini project file passed to `--project_path`.
+  -h [ --help ] 
+  --project_path arg
+  --default_random_seed arg (=0)
+  --log_target arg (=stderr_and_file)   {stderr, stdout, file, stderr_and_file}
+  --log_path arg
+  --log_level arg (=0)
+  --log_severity arg (=0)               0:INFO, 1:WARNING, 2:ERROR, 3:FATAL
+  --log_color arg (=1)
+  --input_path arg
+  --output_path arg
+  --database_path arg
+  --ref_model_path arg
+  --ref_images_path arg
+  --ref_is_gps arg (=1)
+  --merge_image_and_ref_origins arg (=0)
+  --transform_path arg
+  --alignment_type arg (=custom)        {plane, ecef, enu, enu-plane, 
+                                        enu-plane-unscaled, custom}
+  --min_common_images arg (=3)
+  --alignment_max_error arg (=0)

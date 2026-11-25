@@ -1,0 +1,324 @@
+{
+  "odm_commit": "47f41f1f2d09f7c15dff33dd3c15ab29c8a97d45",
+  "dependencies": [
+    {
+      "url": "https://github.com/OpenDroneMap/mve.git",
+      "ref": "356",
+      "commit": "90f13c18f92db6089c06c8c2451e283911f5f634",
+      "committed": "2025-05-05T16:26:20+00:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/PoissonRecon.git",
+      "ref": "290",
+      "commit": "97caa6d34d1b05b59888bed019dea89ced74445e",
+      "committed": "2022-08-10T14:23:35-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/dem2mesh.git",
+      "ref": "334",
+      "commit": "623c8536941175c630fabe4f1352ddc314d98120",
+      "committed": "2023-12-07T01:04:41+00:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/dem2points.git",
+      "ref": "master",
+      "commit": "4527122615f41044bde0e79850464ed33549ceeb",
+      "committed": "2022-07-21T12:26:14-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/odm_orthophoto.git",
+      "ref": "355",
+      "commit": "55b66d87cc168b8ab287bf10e81d4da0890f84f1",
+      "committed": "2025-02-24T23:13:05-05:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/FastRasterFilter.git",
+      "ref": "main",
+      "commit": "c5d6c074619e573f641c808f9bdd9d431a0b7e4b",
+      "committed": "2024-01-12T00:19:27-05:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/LAStools.git",
+      "ref": "250",
+      "commit": "4cea81ac200d84b74196acce858ce0e630363194",
+      "committed": "2021-04-28T12:00:51-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/google/draco",
+      "ref": "e801aebf9665f6dcf3b6b0a604055a300ff85aa4",
+      "commit": "e801aebf9665f6dcf3b6b0a604055a300ff85aa4",
+      "committed": "2025-09-04T13:33:55-07:00",
+      "submodules": [
+        {
+          "url": "https://github.com/google/googletest.git",
+          "ref": "703bd9caab50b139428cea1aaff9974ebee5742e",
+          "commit": "703bd9caab50b139428cea1aaff9974ebee5742e",
+          "committed": "2019-10-03T10:52:15-04:00",
+          "submodules": [],
+          "path": "third_party/googletest"
+        },
+        {
+          "url": "https://gitlab.com/libeigen/eigen.git",
+          "ref": "3147391d946bb4b6c68edd901f2add6ac1f31f8c",
+          "commit": "3147391d946bb4b6c68edd901f2add6ac1f31f8c",
+          "committed": "2021-08-18T13:41:58-07:00",
+          "submodules": [],
+          "path": "third_party/eigen"
+        },
+        {
+          "url": "https://github.com/syoyo/tinygltf.git",
+          "ref": "a11f6e19399f6af67d7c57909e8ce99d20beb369",
+          "commit": "a11f6e19399f6af67d7c57909e8ce99d20beb369",
+          "committed": "2019-12-19T14:20:01+09:00",
+          "submodules": [],
+          "path": "third_party/tinygltf"
+        },
+        {
+          "url": "https://github.com/gulrak/filesystem",
+          "ref": "a07ddedeae722c09e819895e1c31ae500e9abad6",
+          "commit": "a07ddedeae722c09e819895e1c31ae500e9abad6",
+          "committed": "2021-10-24T09:27:42+02:00",
+          "submodules": [],
+          "path": "third_party/filesystem"
+        }
+      ],
+      "declared_in": "SuperBuild/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/entwine/",
+      "ref": "0cf957432f291e841ff1385085dadad933dcba8d",
+      "commit": "0cf957432f291e841ff1385085dadad933dcba8d",
+      "committed": "2025-08-20T09:03:59-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-Entwine.cmake"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/FPCFilter",
+      "ref": "331",
+      "commit": "6e0c1c0113939823b2ff3c2eef4d5907e7f5db6b",
+      "committed": "2023-11-04T17:26:50+00:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-FPCFilter.cmake"
+    },
+    {
+      "url": "https://github.com/OSGeo/gdal.git",
+      "ref": "cf7cef2f1eec2a80c46b0ec0227d8d0cb32e2657",
+      "commit": "cf7cef2f1eec2a80c46b0ec0227d8d0cb32e2657",
+      "committed": "2025-06-25T17:54:36+02:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-GDAL.cmake"
+    },
+    {
+      "url": "https://github.com/gflags/gflags",
+      "ref": "28f50e0fed19872e0fd50dd23ce2ee8cd759338e",
+      "commit": "28f50e0fed19872e0fd50dd23ce2ee8cd759338e",
+      "committed": "2019-01-25T17:58:59+00:00",
+      "submodules": [
+        {
+          "url": "https://github.com/gflags/gflags.git",
+          "ref": "8411df715cf522606e3b1aca386ddfc0b63d34b4",
+          "commit": "8411df715cf522606e3b1aca386ddfc0b63d34b4",
+          "committed": "2018-11-11T20:44:23+00:00",
+          "submodules": [],
+          "path": "doc"
+        }
+      ],
+      "declared_in": "SuperBuild/cmake/External-GFlags.cmake"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/mvs-texturing",
+      "ref": "c5a4d0c9a434553533c6e39d426e349fcfa5f48d",
+      "commit": "c5a4d0c9a434553533c6e39d426e349fcfa5f48d",
+      "committed": "2025-08-18T10:54:30-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-MvsTexturing.cmake"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/VCG.git",
+      "ref": "285",
+      "commit": "3fe55c6fa48ca111dab31eaa594ecab33913a8f1",
+      "committed": "2022-03-09T12:37:44+02:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-OpenMVS.cmake"
+    },
+    {
+      "url": "https://gitlab.com/libeigen/eigen.git",
+      "ref": "7176ae16238ded7fb5ed30a7f5215825b3abd134",
+      "commit": "7176ae16238ded7fb5ed30a7f5215825b3abd134",
+      "committed": "2023-10-16T15:38:25-07:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-OpenMVS.cmake"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/openMVS",
+      "ref": "355",
+      "commit": "8e4c5f31a16e0e329132c8f26e20a8c5d7b47f53",
+      "committed": "2026-05-16T12:18:10-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-OpenMVS.cmake"
+    },
+    {
+      "url": "https://github.com/uav4geo/OpenPointClass",
+      "ref": "dd6a560a1d43cb709f7b220b19a436e25a889e3e",
+      "commit": "dd6a560a1d43cb709f7b220b19a436e25a889e3e",
+      "committed": "2025-08-23T16:50:36-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-OpenPointClass.cmake"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/OpenSfM/",
+      "ref": "c5328439465e6ace011f39077d1077d7b1cdd65d",
+      "commit": "c5328439465e6ace011f39077d1077d7b1cdd65d",
+      "committed": "2025-08-18T13:00:50-04:00",
+      "submodules": [
+        {
+          "url": "https://github.com/pybind/pybind11.git",
+          "ref": "a2e59f0e7065404b44dfe92a28aca47ba1378dc4",
+          "commit": "a2e59f0e7065404b44dfe92a28aca47ba1378dc4",
+          "committed": "2024-09-13T20:25:58-04:00",
+          "submodules": [],
+          "path": "opensfm/src/third_party/pybind11"
+        }
+      ],
+      "declared_in": "SuperBuild/cmake/External-OpenSfM.cmake"
+    },
+    {
+      "url": "https://github.com/PDAL/PDAL/",
+      "ref": "831631084edc7e61bc898eae136294c375b13d14",
+      "commit": "831631084edc7e61bc898eae136294c375b13d14",
+      "committed": "2025-08-06T07:27:40-05:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-PDAL.cmake"
+    },
+    {
+      "url": "https://github.com/PDAL/python",
+      "ref": "6791a880a87e95f7318e99acfb4a10186379c5dd",
+      "commit": "6791a880a87e95f7318e99acfb4a10186379c5dd",
+      "committed": "2025-06-23T23:54:58-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-PDALPython.cmake"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/pypopsift",
+      "ref": "fe2d1ccc63877ba315e65f34d2adeadd838b3ac3",
+      "commit": "fe2d1ccc63877ba315e65f34d2adeadd838b3ac3",
+      "committed": "2025-09-03T21:45:19-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-PyPopsift.cmake"
+    },
+    {
+      "url": "https://github.com/OpenDroneMap/RenderDEM",
+      "ref": "main",
+      "commit": "93502f2e225be0cebcb8663db3bc5058baa3eb1e",
+      "committed": "2026-06-17T08:04:23-04:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-RenderDEM.cmake"
+    },
+    {
+      "url": "https://github.com/hobuinc/untwine/",
+      "ref": "1.5.1",
+      "commit": "31468762d0b44ae22c6f200ce6f59bc61411ca0c",
+      "committed": "2025-07-17T11:42:25-05:00",
+      "submodules": [],
+      "declared_in": "SuperBuild/cmake/External-Untwine.cmake"
+    },
+    {
+      "url": "https://github.com/dthuerck/mapmap_cpu",
+      "ref": "fa526e0963ca3e431a02aa7b9e87b85ba8a8e304",
+      "commit": "fa526e0963ca3e431a02aa7b9e87b85ba8a8e304",
+      "committed": "2023-07-04T09:44:05+02:00",
+      "submodules": [],
+      "source_only": "mvs-texturing elibs: CONFIGURE_COMMAND/BUILD_COMMAND empty",
+      "declared_in": "OpenDroneMap/mvs-texturing@c5a4d0c:elibs/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/pierotofy/rayint.git",
+      "ref": "cuda",
+      "commit": "ad9f826a8b134090511709e5813a8ba56dc2e837",
+      "committed": "2019-12-17T11:28:40-05:00",
+      "submodules": [],
+      "source_only": "mvs-texturing elibs: CONFIGURE_COMMAND/BUILD_COMMAND empty",
+      "declared_in": "OpenDroneMap/mvs-texturing@c5a4d0c:elibs/CMakeLists.txt"
+    },
+    {
+      "url": "https://github.com/microsoft/LightGBM",
+      "ref": "e4231205a3bac13662a81db9433ddaea8924fbce",
+      "commit": "e4231205a3bac13662a81db9433ddaea8924fbce",
+      "committed": "2023-02-28T23:35:20-06:00",
+      "submodules": [
+        {
+          "url": "https://github.com/boostorg/compute",
+          "ref": "36350b7de849300bd3d72a05d8bf890ca405a014",
+          "commit": "36350b7de849300bd3d72a05d8bf890ca405a014",
+          "committed": "2021-09-23T21:51:38+03:00",
+          "submodules": [],
+          "path": "external_libs/compute"
+        },
+        {
+          "url": "https://gitlab.com/libeigen/eigen.git",
+          "ref": "3147391d946bb4b6c68edd901f2add6ac1f31f8c",
+          "commit": "3147391d946bb4b6c68edd901f2add6ac1f31f8c",
+          "committed": "2021-08-18T13:41:58-07:00",
+          "submodules": [],
+          "path": "external_libs/eigen"
+        },
+        {
+          "url": "https://github.com/fmtlib/fmt.git",
+          "ref": "b6f4ceaed0a0a24ccf575fab6c56dd50ccf6f1a9",
+          "commit": "b6f4ceaed0a0a24ccf575fab6c56dd50ccf6f1a9",
+          "committed": "2022-01-06T14:35:15-08:00",
+          "submodules": [],
+          "path": "external_libs/fmt"
+        },
+        {
+          "url": "https://github.com/lemire/fast_double_parser.git",
+          "ref": "ace60646c02dc54c57f19d644e49a61e7e7758ec",
+          "commit": "ace60646c02dc54c57f19d644e49a61e7e7758ec",
+          "committed": "2020-11-10T10:43:52-05:00",
+          "submodules": [
+            {
+              "url": "https://github.com/abseil/abseil-cpp.git",
+              "ref": "d936052d32a5b7ca08b0199a6724724aea432309",
+              "commit": "d936052d32a5b7ca08b0199a6724724aea432309",
+              "committed": "2020-03-09T16:10:21-04:00",
+              "submodules": [],
+              "path": "benchmarks/dependencies/abseil-cpp"
+            },
+            {
+              "url": "https://github.com/google/double-conversion.git",
+              "ref": "f4cb2384efa55dee0e6652f8674b05763441ab09",
+              "commit": "f4cb2384efa55dee0e6652f8674b05763441ab09",
+              "committed": "2020-02-16T21:43:52+01:00",
+              "submodules": [],
+              "path": "benchmarks/dependencies/double-conversion"
+            }
+          ],
+          "path": "external_libs/fast_double_parser"
+        }
+      ],
+      "declared_in": "uav4geo/OpenPointClass@dd6a560:CMakeLists.txt (ODM sets -DWITH_GBT=ON)"
+    },
+    {
+      "url": "https://github.com/alicevision/popsift",
+      "ref": "a19d394d280593f4f8a0692fa12f9a3e837a3df3",
+      "commit": "a19d394d280593f4f8a0692fa12f9a3e837a3df3",
+      "committed": "2025-08-29T17:18:24+02:00",
+      "submodules": [],
+      "declared_in": "OpenDroneMap/pypopsift@fe2d1cc:CMakeLists.txt"
+    }
+  ]
+}

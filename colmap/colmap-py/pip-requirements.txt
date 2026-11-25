@@ -1,0 +1,3 @@
+# pycolmap = Python bindings of COLMAP 4.2.1 (same release as garrulus/colmap), CPU build from PyPI.
+pycolmap==4.2.1 \
+    --hash=sha256:711cef7bd0d30326a5d75967043371c98667f24db305b8cd5cd19339d02a7073

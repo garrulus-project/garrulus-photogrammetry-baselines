@@ -1,0 +1,3 @@
+work/
+colmap/colmap-py/*.whl
+__pycache__/

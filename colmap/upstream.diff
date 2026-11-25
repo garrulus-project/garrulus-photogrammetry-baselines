@@ -1,0 +1,20 @@
+--- a/docker/Dockerfile
++++ b/colmap/Dockerfile-cuda12.8
+@@ -6,7 +6,7 @@
+ #
+ # Docker builder stage.
+ #
+-FROM nvidia/cuda:${NVIDIA_CUDA_VERSION}-devel-ubuntu${UBUNTU_VERSION} AS builder
++FROM nvidia/cuda:12.8.1-devel-ubuntu24.04@sha256:520292dbb4f755fd360766059e62956e9379485d9e073bbd2f6e3c20c270ed66 AS builder
+ 
+ ARG CUDA_ARCHITECTURES=all-major
+ ARG CCACHE_MAXSIZE=500M
+@@ -78,7 +78,7 @@
+ #
+ # Docker runtime stage.
+ #
+-FROM nvidia/cuda:${NVIDIA_CUDA_VERSION}-runtime-ubuntu${UBUNTU_VERSION} AS runtime
++FROM nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867 AS runtime
+ 
+ # Minimal dependencies to run COLMAP binary compiled in the builder stage.
+ # Note: this reduces the size of the final image considerably, since all the

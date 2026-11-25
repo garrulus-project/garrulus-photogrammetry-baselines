@@ -1,0 +1,47 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+I<time>     1 option_manager.cc:1319] COLMAP 4.2.1 (Commit Unknown on Unknown with CUDA, std hash maps)
+I<time>     1 option_manager.cc:1321] Options can either be specified via command-line or by defining them in a .ini project file passed to `--project_path`.
+  -h [ --help ] 
+  --project_path arg
+  --default_random_seed arg (=0)
+  --log_target arg (=stderr_and_file)   {stderr, stdout, file, stderr_and_file}
+  --log_path arg
+  --log_level arg (=0)
+  --log_severity arg (=0)               0:INFO, 1:WARNING, 2:ERROR, 3:FATAL
+  --log_color arg (=1)
+  --workspace_path arg
+  --workspace_format arg (=COLMAP)      {COLMAP, PMVS}
+  --pmvs_option_name arg (=option-all)
+  --input_type arg (=geometric)         {photometric, geometric}
+  --output_type arg (=PLY)              {BIN, TXT, PLY}
+  --output_path arg
+  --StereoFusion.mask_path arg
+  --StereoFusion.num_threads arg (=-1)
+  --StereoFusion.max_image_size arg (=-1)
+  --StereoFusion.min_num_pixels arg (=5)
+  --StereoFusion.max_num_pixels arg (=10000)
+  --StereoFusion.max_traversal_depth arg (=100)
+  --StereoFusion.max_reproj_error arg (=2)
+  --StereoFusion.max_depth_error arg (=0.01)
+  --StereoFusion.max_normal_error arg (=10)
+  --StereoFusion.check_num_images arg (=50)
+  --StereoFusion.cache_size arg (=32)
+  --StereoFusion.use_cache arg (=0)

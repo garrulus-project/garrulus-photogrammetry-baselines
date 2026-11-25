@@ -1,0 +1,67 @@
+# syntax=docker/dockerfile:1
+#
+# garrulus/colmap:4.2.1-cuda12.8-sm708086: the COLMAP 4.2.1 binaries of garrulus/colmap:4.2.1-cuda12.8, recompiled for
+# CUDA architectures 70;80;86 instead of 86 only, so the same build also runs on GPUs of compute capability 7.0 and 8.0.
+#
+# Builder: the ORIGINAL builder stage of Dockerfile-cuda12.8 (CUDA_ARCHITECTURES=86), tagged
+# garrulus/colmap-builder:4.2.1-cuda12.8-sm86 by `./build.sh colmap-multiarch`, which compares its image id with the
+# original one. Same apt packages, compiler, source tree and CMake options, except CMAKE_CUDA_ARCHITECTURES.
+# Runtime: the original runtime stage, character for character. Only the COPY source differs.
+#
+FROM garrulus/colmap-builder:4.2.1-cuda12.8-sm86 AS builder
+
+ARG CUDA_ARCHITECTURES=70;80;86
+
+RUN cd /colmap && \
+    mkdir -p build-multi && \
+    ccache --zero-stats && \
+    cd build-multi && \
+    cmake .. \
+        -GNinja \
+        -DCMAKE_CUDA_ARCHITECTURES=${CUDA_ARCHITECTURES} \
+        -DCMAKE_INSTALL_PREFIX=/colmap-install-multi \
+        -DBLA_VENDOR=Intel10_64lp && \
+    ninja install
+
+#
+# Docker runtime stage (unchanged from Dockerfile-cuda12.8).
+#
+FROM nvidia/cuda:12.8.1-runtime-ubuntu24.04@sha256:ebef3c171eeef0298e4eb2e4be843105edf3b8b0ac45e0b43acee358e8046867 AS runtime
+
+# Minimal dependencies to run COLMAP binary compiled in the builder stage.
+# Note: this reduces the size of the final image considerably, since all the
+# build dependencies are not needed.
+RUN apt-get update && \
+    apt-get install -y --no-install-recommends --no-install-suggests \
+        libboost-program-options1.83.0 \
+        libc6 \
+        libomp5 \
+        libopengl0 \
+        libmetis5 \
+        libceres4t64 \
+        libopenimageio2.4t64 \
+        libgcc-s1 \
+        libgl1 \
+        libglew2.2 \
+        libgoogle-glog0v6t64 \
+        libqt6core6 \
+        libqt6gui6 \
+        libqt6widgets6 \
+        libqt6openglwidgets6 \
+        libqt6svg6 \
+        libcurl4 \
+        libssl3t64 \
+        libmkl-locale \
+        libmkl-intel-lp64 \
+        libmkl-intel-thread \
+        libmkl-core && \
+    apt-get clean && \
+    rm -rf /var/lib/apt/lists/*
+
+# Copy all files from /colmap-install/ in the builder stage to /usr/local/ in
+# the runtime stage. This simulates installing COLMAP in the default location
+# (/usr/local/), which simplifies environment variables. It also allows the user
+# of this Docker image to use it as a base image for compiling against COLMAP as
+# a library. For instance, CMake will be able to find COLMAP easily with the
+# command: find_package(COLMAP REQUIRED).
+COPY --from=builder /colmap-install-multi/ /usr/local/

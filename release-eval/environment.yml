@@ -1,0 +1,17 @@
+# Runtime for the benchmark release evaluator (Python ~=3.10). Only the packages the evaluation module,
+# its package config and its tests import. Resolved into conda-lock.txt by resolve.sh.
+name: release-eval
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.10
+  - numpy
+  - pyproj
+  - rasterio
+  - typer
+  - loguru
+  - python-dotenv
+  - tqdm
+  - scipy
+  - pytest

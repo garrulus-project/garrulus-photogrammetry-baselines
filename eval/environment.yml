@@ -1,0 +1,37 @@
+# Evaluation / geodesy environment. Resolved once into eval/conda-lock.txt
+# (explicit URLs + md5, eval/resolve.sh); the image is built only from that lock.
+name: eval
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12
+  - gdal
+  - pdal
+  # libpdal-tiledb 2.10.2 links libaws-c-s3.so.1.1; without this the solver picked 1.0.0 (plugin load errors)
+  - aws-c-s3>=1.1
+  - python-pdal
+  - proj
+  - pyproj
+  - rasterio
+  - numpy
+  - scipy
+  - pandas
+  - pyarrow
+  - shapely
+  - laspy
+  - lazrs-python
+  # py4dgeo deps (it is PyPI-only; installed --no-deps from eval/pip-requirements.txt)
+  - dateparser
+  - matplotlib-base
+  - seaborn
+  - scikit-learn
+  - pooch
+  - requests
+  - xdg
+  - psutil
+  - pip
+  - pyyaml
+  - lxml
+  - exiftool
+  - pytest

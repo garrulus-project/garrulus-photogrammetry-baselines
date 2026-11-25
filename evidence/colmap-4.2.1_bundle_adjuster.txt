@@ -1,0 +1,53 @@
+
+==========
+== CUDA ==
+==========
+
+CUDA Version 12.9.1
+
+Container image Copyright (c) 2016-2023, NVIDIA CORPORATION & AFFILIATES. All rights reserved.
+
+This container image and its contents are governed by the NVIDIA Deep Learning Container License.
+By pulling and using the container, you accept the terms and conditions of this license:
+https://developer.nvidia.com/ngc/nvidia-deep-learning-container-license
+
+A copy of this license is made available in this container at /NGC-DL-CONTAINER-LICENSE for your convenience.
+
+WARNING: The NVIDIA Driver was not detected.  GPU functionality will not be available.
+   Use the NVIDIA Container Toolkit to start this container with GPU support; see
+   https://docs.nvidia.com/datacenter/cloud-native/ .
+
+I<time>     1 option_manager.cc:1319] COLMAP 4.2.1 (Commit Unknown on Unknown with CUDA, std hash maps)
+I<time>     1 option_manager.cc:1321] Options can either be specified via command-line or by defining them in a .ini project file passed to `--project_path`.
+  -h [ --help ] 
+  --project_path arg
+  --default_random_seed arg (=0)
+  --log_target arg (=stderr_and_file)   {stderr, stdout, file, stderr_and_file}
+  --log_path arg
+  --log_level arg (=0)
+  --log_severity arg (=0)               0:INFO, 1:WARNING, 2:ERROR, 3:FATAL
+  --log_color arg (=1)
+  --input_path arg
+  --output_path arg
+  --BundleAdjustment.refine_focal_length arg (=1)
+  --BundleAdjustment.refine_principal_point arg (=0)
+  --BundleAdjustment.refine_extra_params arg (=1)
+  --BundleAdjustment.refine_rig_from_world arg (=1)
+  --BundleAdjustment.refine_sensor_from_rig arg (=1)
+  --BundleAdjustment.refine_points3D arg (=1)
+  --BundleAdjustment.constant_rig_from_world_rotation arg (=0)
+  --BundleAdjustment.min_track_length arg (=0)
+  --BundleAdjustment.backend arg (=CERES)
+  --BundleAdjustmentCeres.max_num_iterations arg (=100)
+  --BundleAdjustmentCeres.max_linear_solver_iterations arg (=200)
+  --BundleAdjustmentCeres.function_tolerance arg (=0)
+  --BundleAdjustmentCeres.gradient_tolerance arg (=0.0001)
+  --BundleAdjustmentCeres.parameter_tolerance arg (=0)
+  --BundleAdjustmentCeres.use_gpu arg (=0)
+  --BundleAdjustmentCeres.gpu_index arg (=-1)
+  --BundleAdjustmentCeres.min_num_images_gpu_solver arg (=50)
+  --BundleAdjustmentCeres.min_num_residuals_for_cpu_multi_threading arg (=50000)
+  --BundleAdjustmentCeres.max_num_images_direct_dense_cpu_solver arg (=50)
+  --BundleAdjustmentCeres.max_num_images_direct_sparse_cpu_solver arg (=1000)
+  --BundleAdjustmentCeres.max_num_images_direct_dense_gpu_solver arg (=200)
+  --BundleAdjustmentCeres.max_num_images_direct_sparse_gpu_solver arg (=4000)

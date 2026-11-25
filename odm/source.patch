@@ -1,0 +1,16 @@
+diff --git a/SuperBuild/cmake/External-Ceres.cmake b/SuperBuild/cmake/External-Ceres.cmake
+index 6be3122..3af4e59 100644
+--- a/SuperBuild/cmake/External-Ceres.cmake
++++ b/SuperBuild/cmake/External-Ceres.cmake
+@@ -8,7 +8,10 @@ ExternalProject_Add(${_proj_name}
+   STAMP_DIR         ${_SB_BINARY_DIR}/stamp
+   #--Download step--------------
+   DOWNLOAD_DIR      ${SB_DOWNLOAD_DIR}
+-  URL               http://ceres-solver.org/ceres-solver-2.0.0.tar.gz
++  # ceres-solver.org does not resolve (DNS SERVFAIL on 1.1.1.1 and 8.8.8.8, 2026-11-06);
++  # same release tag 2.0.0 (commit 399cda7) from the official GitHub repository, pinned by hash.
++  URL               https://github.com/ceres-solver/ceres-solver/archive/refs/tags/2.0.0.tar.gz
++  URL_HASH          SHA256=2ab0348e0f65fdf43bebcd325a1c73f7e8999691ee75e2a2981281931c42e9fa
+   #--Update/Patch step----------
+   UPDATE_COMMAND    ""
+   PATCH_COMMAND    patch -p1 < ${CMAKE_MODULE_PATH}/ceres.patch
